@@ -11,8 +11,8 @@
   </parent>
   <groupId>com.autobridge</groupId>
   <artifactId>autobridge-skeleton</artifactId>
-  <version>0.1.0</version>
-  <name>AutoBridge Ghana walking skeleton</name>
+  <version>0.2.0</version>
+  <name>AutoBridge Ghana design milestone 2</name>
   <properties>
     <java.version>21</java.version>
   </properties>

@@ -1,13 +1,22 @@
-# AutoBridge Ghana: walking skeleton
+# AutoBridge Ghana: Project Milestone 2
 
-A minimal Spring Boot application for CICS 311 Assignment 7. It registers and reads vehicle import records:
+A minimal Spring Boot application for CICS 311 Assignments 7 and 8. It registers and reads vehicle import records:
 controller -> service -> repository -> PostgreSQL.
 
 AutoBridge coordinates and monitors imports. It does not perform customs clearance.
 
-## Status of verification (29 December 2026)
-- mvn clean verify: build succeeded, 7 tests passed (Windows 11, JDK 26, compiling for Java 21).
-- GitHub Actions: build and tests passed on Java 21; a record was saved and read back using PostgreSQL 17.
+## Status of verification (25 December 2026)
+- Observer and Adapter tests (13): run and passed with JUnit 5.9.1, no stand-ins.
+- ImportService and ImportRecord tests (5): run and passed with Mockito 2.23 and temporary stand-ins for the
+  Spring and Jakarta annotations.
+- DemurrageCalculator tests (4): run and passed, no stand-ins.
+- `docs/schema-design.sql`: created successfully on PostgreSQL 16.
+- The Maven build, controller test, repository test, application start-up and JPA connection have **not** been run.
+
+## Design patterns
+- Observer: `com.autobridge.notification`
+- Adapter: `com.autobridge.integration.sms` (`VendorSmsClient` is a made-up provider API)
+Neither is connected to a REST endpoint yet, and the outbox is in memory only.
 
 ## Limits of the skeleton
 There is no sign-in or per-record access control yet (ADR-003), so the server listens on 127.0.0.1 only.
@@ -65,8 +74,13 @@ Create an empty repository on github.com, then in this folder:
     git add .
     git commit -m "Add AutoBridge walking skeleton"
     git branch -M main
-    git remote add origin https://github.com/YOUR-USERNAME/autobridge-skeleton.git
+    git remote add origin https://github.com/YOUR-USERNAME/autobridge-ghana.git
     git push -u origin main
+
+After the Actions run is green, tag that commit:
+
+    git tag milestone-2
+    git push origin milestone-2
 
 `.github/workflows/ci.yml` runs on each push: one job runs `mvn verify`; a second starts the application against a
 PostgreSQL service and registers and reads a record. Open the **Actions** tab to see the result.

@@ -41,7 +41,7 @@ jobs:
         run: mvn --batch-mode -DskipTests package
       - name: Register and read back a record against PostgreSQL
         run: |
-          java -jar target/autobridge-skeleton-0.1.0.jar > app.log 2>&1 &
+          java -jar target/autobridge-skeleton-0.2.0.jar > app.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/api/imports && break; sleep 2; done
           curl -sf -X POST http://127.0.0.1:8080/api/imports -H 'Content-Type: application/json' \
             -d '{"make":"Toyota","model":"Corolla","yearMade":2018,"identifierType":"VIN","identifier":"1HGCM82633A004352","importerName":"CI Test"}'

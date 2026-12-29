@@ -55,6 +55,23 @@ public class ImportRecord {
         return new ImportRecord(reference, vehicle, importerName, today);
     }
 
+    /**
+     * Moves the record to the next status when evidence is supplied (FR-09).
+     * Without evidence the status stays the same (FR-10).
+     *
+     * @return true if the status changed
+     */
+    public boolean recordMilestone(ShipmentStatus next, String evidenceRef) {
+        if (next == ShipmentStatus.CLOSED || next.ordinal() != status.ordinal() + 1) {
+            throw new IllegalStateException("Cannot move from " + status + " to " + next);
+        }
+        if (evidenceRef == null || evidenceRef.isBlank()) {
+            return false;
+        }
+        status = next;
+        return true;
+    }
+
     public Long getId() { return id; }
     public String getReference() { return reference; }
     public Vehicle getVehicle() { return vehicle; }
