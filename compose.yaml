@@ -1,0 +1,10 @@
+# Optional: starts PostgreSQL for local development. Set DB_PASSWORD first.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: autobridge
+      POSTGRES_USER: autobridge
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD first}
+    ports:
+      - "127.0.0.1:5432:5432"
