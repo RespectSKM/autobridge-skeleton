@@ -5,11 +5,9 @@ controller -> service -> repository -> PostgreSQL.
 
 AutoBridge coordinates and monitors imports. It does not perform customs clearance.
 
-## Status of verification
-- `ImportServiceTest` (3 tests) was run and passed on 25 December 2026, using JUnit 5.9.1 and Mockito 2.23 with
-  temporary stand-ins for the Spring and Jakarta annotations.
-- The Maven build, controller tests, repository test, application start-up and PostgreSQL connection have **not**
-  been run yet. Run `mvn verify` (below) or push to GitHub and check the CI result.
+## Status of verification (29 December 2026)
+- mvn clean verify: build succeeded, 7 tests passed (Windows 11, JDK 26, compiling for Java 21).
+- GitHub Actions: build and tests passed on Java 21; a record was saved and read back using PostgreSQL 17.
 
 ## Limits of the skeleton
 There is no sign-in or per-record access control yet (ADR-003), so the server listens on 127.0.0.1 only.
